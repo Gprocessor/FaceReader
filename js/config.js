@@ -4,8 +4,8 @@
 //  (The anon key is safe to expose in a static site; protect data with RLS.)
 // =====================================================================
 window.APP_CONFIG = {
-  SUPABASE_URL: "https://YOUR-PROJECT-ref.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR-ANON-PUBLIC-KEY",
+  SUPABASE_URL: "https://iwxeqnxowxfhchqakoio.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_iVx99to0cpF2G-36w4uxlQ_XoIuT8HO",
 
   // --- Matching -----------------------------------------------------
   // L2 distance. Lower = stricter. face-api.js recommends 0.6.
