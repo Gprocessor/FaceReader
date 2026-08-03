@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Enroll Employee</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header>
+  <h1>🧑‍💼 Enroll Employee</h1>
+  <nav>
+    <a href="index.html">Kiosk</a>
+    <a href="enroll.html" class="active">Enroll</a>
+    <a href="admin.html">Records</a>
+  </nav>
+  <button id="signOut" class="ghost" style="margin:0">Sign out</button>
+</header>
+
+<div class="wrap">
+  <!-- Login gate -->
+  <div id="gate" class="card" style="display:none;max-width:380px;margin:40px auto">
+    <h3 style="margin-top:0">HR sign-in required</h3>
+    <form id="loginForm">
+      <label>Email</label><input name="email" type="email" required />
+      <label>Password</label><input name="password" type="password" required />
+      <button type="submit">Sign in</button>
+    </form>
+    <div id="loginMsg" class="status"></div>
+  </div>
+
+  <!-- Protected content -->
+  <div id="protected" class="card">
+    <div class="stage">
+      <video id="video" autoplay muted playsinline></video>
+      <canvas id="overlay"></canvas>
+    </div>
+    <form id="enrollForm">
+      <label>Full name</label>
+      <input name="full_name" required placeholder="Jane Doe" />
+      <label>Kronos / Staff ID</label>
+      <input name="kronos_id" placeholder="e.g. 100234" />
+      <label>Department</label>
+      <input name="department" placeholder="Finance" />
+
+      <div class="row">
+        <button type="button" id="captureBtn">Capture sample</button>
+        <span id="counter" class="counter">0/3 captured</span>
+      </div>
+      <button type="submit" id="saveBtn" disabled>Save employee</button>
+    </form>
+    <div id="status" class="status">Starting…</div>
+    <div class="hint">Capture 3 samples from slightly different angles for best accuracy.</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/faceEngine.js"></script>
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/enroll.js"></script>
+</body>
+</html>

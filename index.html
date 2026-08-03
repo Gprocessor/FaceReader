@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Attendance Kiosk</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header>
+  <h1>🟢 Attendance Kiosk</h1>
+  <nav>
+    <a href="index.html" class="active">Kiosk</a>
+    <a href="enroll.html">Enroll</a>
+    <a href="admin.html">Records</a>
+  </nav>
+  <span class="badge">Liveness protected</span>
+</header>
+
+<div class="wrap">
+  <div id="present" class="status" style="margin-bottom:12px"></div>
+  <div class="card">
+    <div class="stage">
+      <video id="video" autoplay muted playsinline></video>
+      <canvas id="overlay"></canvas>
+    </div>
+    <div class="row">
+      <button id="scanBtn">Scan Face</button>
+      <label style="margin:0"><input type="checkbox" id="autoScan" style="width:auto" /> Auto-scan</label>
+    </div>
+    <div id="result" class="result"></div>
+    <div id="status" class="status">Starting…</div>
+    <div class="hint">You'll be asked to blink and turn your head — this proves you're a live person, not a photo.</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/faceEngine.js"></script>
+<script src="js/liveness.js"></script>
+<script src="js/db.js"></script>
+<script src="js/attendance.js"></script>
+</body>
+</html>

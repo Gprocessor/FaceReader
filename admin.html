@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Attendance Records</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header>
+  <h1>📋 Attendance Dashboard</h1>
+  <nav>
+    <a href="index.html">Kiosk</a>
+    <a href="enroll.html">Enroll</a>
+    <a href="admin.html" class="active">Records</a>
+  </nav>
+  <button id="signOut" class="ghost" style="margin:0">Sign out</button>
+</header>
+
+<div class="wrap">
+  <!-- Login gate -->
+  <div id="gate" class="card" style="display:none;max-width:380px;margin:40px auto">
+    <h3 style="margin-top:0">HR sign-in required</h3>
+    <form id="loginForm">
+      <label>Email</label><input name="email" type="email" required />
+      <label>Password</label><input name="password" type="password" required />
+      <button type="submit">Sign in</button>
+    </form>
+    <div id="loginMsg" class="status"></div>
+  </div>
+
+  <!-- Protected content -->
+  <div id="protected">
+    <div class="stats">
+      <div class="stat"><div id="statPresent" class="n">–</div><div class="l">Present today</div></div>
+      <div class="stat"><div id="statEvents" class="n">–</div><div class="l">Events today</div></div>
+      <div class="stat"><div id="statStaff" class="n">–</div><div class="l">Enrolled staff</div></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div><label>From</label><input type="date" id="from" /></div>
+        <div><label>To</label><input type="date" id="to" /></div>
+        <button id="refresh">Apply / Refresh</button>
+        <button id="export" class="ghost">Export CSV</button>
+        <span id="status" class="status"></span>
+      </div>
+      <table id="table" style="margin-top:14px">
+        <thead>
+          <tr><th>Time</th><th>Name</th><th>ID</th><th>Dept</th><th>Event</th><th>Conf</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
